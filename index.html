@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DarCrasher Owner Panel</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+
+body{
+background:#000;
+color:white;
+overflow:hidden;
+}
+
+/* LOGIN */
+#loginPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#111,#222);
+}
+
+.login-box{
+width:350px;
+padding:30px;
+background:linear-gradient(145deg,#111,#1a1a1a,#222);
+border-radius:15px;
+box-shadow:0 0 25px #000;
+text-align:center;
+}
+
+.logo{
+width:90px;
+border-radius:50%;
+margin-bottom:15px;
+}
+
+.input-group{
+display:flex;
+align-items:center;
+background:#111;
+border-radius:10px;
+margin:15px 0;
+padding:8px;
+}
+
+.input-group img{
+width:25px;
+margin-right:10px;
+border-radius:5px;
+}
+
+.input-group input{
+background:none;
+border:none;
+outline:none;
+color:white;
+width:100%;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:15px;
+background:#222;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{background:#333;}
+
+/* LOADING */
+#loadingPage{
+display:none;
+height:100vh;
+background:#000;
+justify-content:center;
+align-items:center;
+}
+
+#loadingPage video{
+width:400px;
+border-radius:15px;
+}
+
+/* DASHBOARD */
+#dashboard{
+display:none;
+height:100vh;
+background:linear-gradient(135deg,#000,#111,#222);
+padding:20px;
+overflow:auto;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.video-box{
+max-width:500px;
+margin:auto;
+margin-bottom:20px;
+}
+
+.video-box video{
+width:100%;
+border-radius:15px;
+}
+
+.btn-group{
+display:flex;
+flex-direction:column;
+gap:10px;
+max-width:300px;
+margin:auto;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<div class="login-box">
+<img src="dar.jpg" class="logo">
+<h2>DarCrasher Login</h2>
+
+<div class="input-group">
+<img src="j1.jpg">
+<input type="text" id="email" placeholder="Username lu">
+</div>
+
+<div class="input-group">
+<img src="j2.jpg">
+<input type="password" id="password" placeholder="Password lu">
+</div>
+
+<button onclick="login()">Login</button>
+</div>
+</div>
+
+<!-- LOADING -->
+<div id="loadingPage">
+<video id="loadingVideo" src="secreen.mp4" autoplay></video>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+<div class="header">
+<h2>Owner Panel</h2>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="video-box">
+<video src="secreen.mp4" autoplay controls></video>
+</div>
+
+<div class="btn-group">
+<button onclick="createUser()">Create User</button>
+<button onclick="openTelegram()">Send Bug</button>
+</div>
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyAtAdKssgMj3fQRQGctb_-urnI1UeqzzdQ",
+authDomain: "darcrasher-com-id.firebaseapp.com",
+projectId: "darcrasher-com-id",
+storageBucket: "darcrasher-com-id.firebasestorage.app",
+messagingSenderId: "898480924464",
+appId: "1:898480924464:web:447718a02dbffc20620af5",
+measurementId: "G-GSRWTTV369"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+/* LOGIN */
+window.login = function(){
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+
+/* OWNER DEFAULT */
+if(email === "Vikk" && password === "201312"){
+showLoading();
+return;
+}
+
+signInWithEmailAndPassword(auth, email, password)
+.then(() => {
+showLoading();
+})
+.catch((error) => {
+alert(error.message);
+});
+}
+
+/* CREATE USER */
+window.createUser = function(){
+let currentUser = auth.currentUser;
+if(!currentUser){
+alert("Login dulu!");
+return;
+}
+
+let newEmail = prompt("Masukkan Email User:");
+let newPass = prompt("Masukkan Password:");
+
+createUserWithEmailAndPassword(auth, newEmail, newPass)
+.then(() => {
+alert("User berhasil dibuat!");
+})
+.catch((error) => {
+alert(error.message);
+});
+}
+
+/* TELEGRAM */
+window.openTelegram = function(){
+window.open("https://t.me/+hBAl9L0i2OU0Nzll","_blank");
+}
+
+/* LOGOUT */
+window.logout = function(){
+signOut(auth).then(()=>{
+location.reload();
+});
+}
+
+/* LOADING TRANSITION */
+function showLoading(){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("loadingPage").style.display="flex";
+
+let video = document.getElementById("loadingVideo");
+video.play();
+
+video.onended = function(){
+document.getElementById("loadingPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+}
+}
+</script>
+
+</body>
+</html>
